@@ -14,7 +14,7 @@ This repository is the source tree for:
 
 - the reusable `tripwire` skill
 - a Claude Code plugin install target under `plugin/tripwire/`
-- embedded reference material under `assets/reference/hybrid-agent-harness-design/`
+- embedded reference material under `assets/reference/tripwire-reference/`
 
 ## What It Does
 
@@ -50,7 +50,7 @@ Standalone skill mode:
 
 - use `SKILL.md`
 - use `references/`
-- use `assets/reference/hybrid-agent-harness-design/`
+- use `assets/reference/tripwire-reference/`
 - copy them into your standalone Claude/Codex skill location if you want a non-plugin setup
 
 ## Validation

@@ -30,10 +30,10 @@ Use this skill when the task should be treated as a repeatable workflow instead 
 ## When To Load References
 - For workflow details, read `references/workflow.md`.
 - For tech-report structure, read `references/reporting.md`.
-- For the embedded hybrid harness reference, use `assets/reference/hybrid-agent-harness-design/`.
+- For the embedded tripwire reference, use `assets/reference/tripwire-reference/`.
 
 ## Embedded Reference Pack
-- The installable package includes a full embedded reference workspace under `assets/reference/hybrid-agent-harness-design/`.
+- The installable package includes a full embedded reference workspace under `assets/reference/tripwire-reference/`.
 - Use it when the user wants to adopt, port, review, or bootstrap the canonical agent harness in another project.
 
 ## Plugin Engine

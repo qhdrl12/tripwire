@@ -3,9 +3,9 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
-SOURCE_DIR="${SKILL_DIR}/assets/reference/hybrid-agent-harness-design"
+SOURCE_DIR="${SKILL_DIR}/assets/reference/tripwire-reference"
 CLAUDE_HOME_DIR="${CLAUDE_HOME:-${HOME}/.claude}"
-TARGET_DIR="${1:-${CLAUDE_HOME_DIR}/projects/hybrid-agent-harness-design}"
+TARGET_DIR="${1:-${CLAUDE_HOME_DIR}/projects/tripwire-reference}"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 
 if [ ! -d "${SOURCE_DIR}" ]; then
@@ -22,4 +22,4 @@ fi
 install -d "$(dirname "${TARGET_DIR}")"
 cp -R "${SOURCE_DIR}" "${TARGET_DIR}"
 
-echo "Bootstrapped hybrid-agent-harness reference to: ${TARGET_DIR}"
+echo "Bootstrapped tripwire reference to: ${TARGET_DIR}"
