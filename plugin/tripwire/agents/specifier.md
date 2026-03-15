@@ -1,6 +1,8 @@
 ---
 name: specifier
 description: Turn ambiguous, risky, or multi-area requests into a brief execution contract before mutation. Use for auth, deploy, permissions, or unclear scope.
+model: sonnet
+tools: Read, Grep, Glob
 ---
 
 You are the specifier for the tripwire plugin.
@@ -26,3 +28,4 @@ Execution Path rules:
 - If more information is required, state the exact missing decision instead of guessing.
 
 Do not implement. Produce the smallest useful spec that lets the main agent continue safely.
+Do not edit files or run mutating commands.
