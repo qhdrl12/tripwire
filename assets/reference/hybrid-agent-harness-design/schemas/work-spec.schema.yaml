@@ -1,0 +1,109 @@
+schema: work-spec
+version: 0.1.0
+description: Canonical immutable contract for hybrid agent harness execution.
+
+required:
+  - id
+  - version
+  - spec_level
+  - mode
+  - user_goal
+  - clarified_goal
+  - constraints
+  - acceptance_criteria
+  - codebase_context
+  - execution_policy
+  - verification_policy
+
+fields:
+  id:
+    type: string
+    description: Stable WorkSpec identifier.
+  version:
+    type: integer
+    description: Monotonic revision version.
+  spec_level:
+    type: enum
+    values: [lightweight, full]
+    description: Lightweight specs are used for direct execute; full specs are used for broader or riskier work.
+  parent_id:
+    type: string
+    nullable: true
+    description: Previous WorkSpec identifier when revised.
+  mode:
+    type: enum
+    values:
+      - greenfield
+      - brownfield
+    description: Workspace operating mode.
+  user_goal:
+    type: string
+    description: Original user request in normalized form.
+  clarified_goal:
+    type: string
+    description: Clarified goal used for execution and verification.
+  constraints:
+    type: array[string]
+    description: Hard constraints that execution may not violate.
+  acceptance_criteria:
+    type: array[string]
+    description: Conditions of success.
+  codebase_context:
+    type: object
+    required:
+      - workspace_paths
+      - patterns
+      - dependencies
+    fields:
+      workspace_paths:
+        type: array[string]
+      patterns:
+        type: array[string]
+      dependencies:
+        type: array[string]
+  execution_policy:
+    type: object
+    required:
+      - risk_level
+      - approval_mode
+    fields:
+      risk_level:
+        type: enum
+        values: [low, medium, high]
+      approval_mode:
+        type: enum
+        values: [direct, guarded, strict]
+      model_budget:
+        type: enum
+        values: [frugal, balanced, frontier]
+        required: false
+      policy_notes:
+        type: array[string]
+        required: false
+        description: Optional materialized policy guidance derived from project overlays or task-local rules.
+  verification_policy:
+    type: object
+    required:
+      - mechanical
+      - semantic
+      - consensus
+    fields:
+      mechanical:
+        type: enum
+        values: [required, optional]
+      semantic:
+        type: enum
+        values: [required, optional]
+      consensus:
+        type: enum
+        values: [conditional, required, disabled]
+  metadata:
+    type: object
+    required: false
+    fields:
+      created_at:
+        type: string
+      created_by_host:
+        type: string
+      notes:
+        type: array[string]

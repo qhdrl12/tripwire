@@ -1,0 +1,121 @@
+schema: task-graph
+version: 0.1.0
+description: Canonical task decomposition contract derived from a WorkSpec.
+
+required:
+  - graph_id
+  - work_spec_id
+  - graph_level
+  - tasks
+  - edges
+  - terminal_policy
+
+fields:
+  graph_id:
+    type: string
+    description: Stable TaskGraph identifier.
+  work_spec_id:
+    type: string
+    description: WorkSpec this graph is derived from.
+  graph_level:
+    type: enum
+    values: [lightweight, full]
+    description: Lightweight graphs typically contain one local execution task plus verification.
+  version:
+    type: integer
+    required: false
+    description: Graph revision number.
+  tasks:
+    type: array[object]
+    description: Tasks in the graph.
+    item_fields:
+      task_id:
+        type: string
+      title:
+        type: string
+      category:
+        type: string
+        description: Stable capability label. Specific taxonomy may be defined by overlays or richer routing tiers.
+      execution_mode:
+        type: enum
+        values:
+          - foreground
+          - background
+        required: false
+        description: Optional execution hint when background runtime is enabled.
+      status:
+        type: enum
+        values:
+          - pending
+          - ready
+          - running
+          - blocked
+          - completed
+          - failed
+      description:
+        type: string
+      dependencies:
+        type: array[string]
+        description: Legacy shorthand for depends_on task references. Use edges as the canonical dependency map when possible.
+      required:
+        type: boolean
+        description: Required tasks must be complete before termination.
+      blocking:
+        type: boolean
+        description: Blocking tasks stop forward progress until resolved.
+      enabled:
+        type: boolean
+        description: Disabled tasks are excluded from completion evaluation.
+      integration_required:
+        type: boolean
+        description: True when a task result must be integrated before completion may be accepted.
+      acceptance_refs:
+        type: array[string]
+        description: Acceptance criteria identifiers or references.
+      verification_hints:
+        type: array[string]
+      retry_policy:
+        type: object
+        required: false
+        fields:
+          max_attempts:
+            type: integer
+          strategy:
+            type: enum
+            values: [none, bounded_retry, retry_then_escalate]
+  edges:
+    type: array[object]
+    description: Explicit dependency edges.
+    item_fields:
+      from:
+        type: string
+      to:
+        type: string
+      kind:
+        type: enum
+        values: [depends_on, informs, verifies]
+  terminal_policy:
+    type: object
+    description: Graph-level completion rules.
+    required:
+      - completion_requires_all_required_tasks
+      - allow_partial_completion
+      - verification_required_for_completion
+    fields:
+      completion_requires_all_required_tasks:
+        type: boolean
+      allow_partial_completion:
+        type: boolean
+      verification_required_for_completion:
+        type: boolean
+      completion_notes:
+        type: array[string]
+        required: false
+  metadata:
+    type: object
+    required: false
+    fields:
+      created_at:
+        type: string
+      planner:
+        type: string

@@ -1,0 +1,8 @@
+{
+  "name": "tripwire",
+  "version": "0.2.0",
+  "description": "Minimal control-oriented agent harness plugin for Claude Code.",
+  "author": {
+    "name": "bongkilee"
+  }
+}

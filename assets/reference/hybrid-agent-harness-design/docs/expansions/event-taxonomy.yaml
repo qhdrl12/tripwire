@@ -1,0 +1,79 @@
+schema: event-taxonomy
+version: 0.1.0
+description: Optional event families for higher-tier runtime observability and durability.
+
+families:
+  intent:
+    description: Request classification and intake decisions.
+    events:
+      - intent.received
+      - intent.classified
+      - intent.requires_spec
+      - intent.direct_answer_selected
+
+  spec:
+    description: WorkSpec lifecycle events.
+    events:
+      - spec.created
+      - spec.revised
+      - spec.activated
+      - spec.superseded
+
+  plan:
+    description: TaskGraph generation and planning events.
+    events:
+      - plan.created
+      - plan.updated
+      - plan.blocked
+
+  task:
+    description: Task lifecycle within a plan.
+    events:
+      - task.created
+      - task.started
+      - task.completed
+      - task.failed
+      - task.escalated
+
+  job:
+    description: Background or foreground execution units.
+    events:
+      - job.spawned
+      - job.waiting
+      - job.completed
+      - job.cancelled
+      - job.retried
+
+  tool:
+    description: Tool usage and edit-path events.
+    events:
+      - tool.called
+      - tool.succeeded
+      - tool.failed
+      - tool.edit_rejected
+      - tool.diff_captured
+
+  verification:
+    description: Verification pipeline events.
+    events:
+      - verification.started
+      - verification.mechanical_passed
+      - verification.semantic_failed
+      - verification.consensus_triggered
+      - verification.completed
+
+  drift:
+    description: Goal/spec deviation detection.
+    events:
+      - drift.measured
+      - drift.threshold_exceeded
+      - drift.spec_revision_requested
+
+  session:
+    description: Runtime session state.
+    events:
+      - session.started
+      - session.resumed
+      - session.idle
+      - session.completed
+      - session.failed

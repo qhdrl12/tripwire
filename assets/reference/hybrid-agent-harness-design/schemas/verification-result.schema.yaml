@@ -1,0 +1,104 @@
+schema: verification-result
+version: 0.1.0
+description: Canonical verification output contract used by completion control.
+
+required:
+  - verification_id
+  - work_spec_id
+  - subject_id
+  - stages
+  - overall_outcome
+
+fields:
+  verification_id:
+    type: string
+    description: Stable verification identifier.
+  work_spec_id:
+    type: string
+    description: WorkSpec under evaluation.
+  subject_id:
+    type: string
+    description: Execution, task graph, or artifact identifier being verified.
+  stages:
+    type: object
+    required:
+      - mechanical
+      - semantic
+      - consensus
+    fields:
+      mechanical:
+        type: object
+        required:
+          - status
+        fields:
+          status:
+            type: enum
+            values: [passed, failed, skipped, not_run]
+          checks:
+            type: array[object]
+            required: false
+            item_fields:
+              name:
+                type: string
+              status:
+                type: enum
+                values: [passed, failed, skipped]
+              detail:
+                type: string
+                required: false
+      semantic:
+        type: object
+        required:
+          - status
+          - acceptance_coverage
+          - acceptance_results
+        fields:
+          status:
+            type: enum
+            values: [passed, failed, inconclusive, skipped, not_run]
+          acceptance_coverage:
+            type: number
+          acceptance_results:
+            type: array[object]
+            item_fields:
+              acceptance_ref:
+                type: string
+              status:
+                type: enum
+                values: [passed, failed, inconclusive, not_evaluated]
+              evidence:
+                type: string
+                required: false
+          drift_score:
+            type: number
+            required: false
+          findings:
+            type: array[string]
+            required: false
+      consensus:
+        type: object
+        required:
+          - status
+        fields:
+          status:
+            type: enum
+            values: [passed, failed, skipped, not_run, triggered]
+          rationale:
+            type: string
+            required: false
+  overall_outcome:
+    type: enum
+    values:
+      - passed
+      - passed_with_warnings
+      - failed
+      - inconclusive
+    description: Verifier-local outcome only. Terminal request state is decided by completion control.
+  metadata:
+    type: object
+    required: false
+    fields:
+      created_at:
+        type: string
+      verifier:
+        type: string

@@ -1,0 +1,118 @@
+schema: completion-decision
+version: 0.1.0
+description: Canonical completion-control output used to determine whether a request may terminate.
+
+required:
+  - decision_id
+  - work_spec_id
+  - subject_id
+  - state
+  - action
+  - verification_floor_satisfied
+
+fields:
+  decision_id:
+    type: string
+    description: Stable completion decision identifier.
+  work_spec_id:
+    type: string
+    description: Active WorkSpec evaluated by completion control.
+  subject_id:
+    type: string
+    description: Task graph, execution run, or artifact identifier under completion review.
+  state:
+    type: enum
+    values:
+      - in_progress
+      - completed
+      - completed_with_warnings
+      - blocked
+      - failed
+      - needs_spec_revision
+    description: Canonical request lifecycle state. Terminal states are all values except in_progress.
+  action:
+    type: enum
+    values:
+      - continue
+      - retry
+      - escalate
+      - complete
+      - revise_spec
+    description: Completion controller recommendation. Valid state/action pairs are constrained by docs/core/completion-matrix.md.
+  verification_floor_satisfied:
+    type: boolean
+    description: True only when the minimum verification floor for executable work has passed.
+  incomplete_task_ids:
+    type: array[string]
+    required: false
+    description: Required tasks preventing termination. Expected when unfinished required work blocks completion.
+  blocking_reasons:
+    type: array[string]
+    required: false
+    description: Reasons why work is blocked, failed, or needs spec revision. Required when state is blocked, failed, or needs_spec_revision.
+  warnings:
+    type: array[string]
+    required: false
+    description: Non-blocking warnings for completed states that still allow termination. Required when state is completed_with_warnings.
+  rationale:
+    type: string
+    required: false
+    description: Human-readable explanation for the decision.
+  notes:
+    type: array[string]
+    required: false
+    description: Additional controller notes. Valid state/action combinations are defined in docs/core/completion-matrix.md.
+  metadata:
+    type: object
+    required: false
+    fields:
+      created_at:
+        type: string
+      controller:
+        type: string
+
+conditional_requirements:
+  - when:
+      state: completed
+    require:
+      action: complete
+      verification_floor_satisfied: true
+    forbid:
+      - blocking_reasons
+  - when:
+      state: completed_with_warnings
+    require:
+      action: complete
+      verification_floor_satisfied: true
+      fields:
+        - warnings
+  - when:
+      state: blocked
+    require:
+      fields:
+        - blocking_reasons
+    allow_actions:
+      - continue
+      - escalate
+  - when:
+      state: failed
+    require:
+      fields:
+        - blocking_reasons
+    allow_actions:
+      - escalate
+  - when:
+      state: needs_spec_revision
+    require:
+      action: revise_spec
+      fields:
+        - blocking_reasons
+  - when:
+      state: in_progress
+    forbid:
+      - warnings
+    allow_actions:
+      - continue
+      - retry
+      - escalate
+      - revise_spec

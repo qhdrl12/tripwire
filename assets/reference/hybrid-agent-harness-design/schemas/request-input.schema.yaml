@@ -1,0 +1,19 @@
+schema: request-input
+version: 0.1.0
+description: Minimal host-agnostic input contract for a request entering the harness.
+
+required:
+  - request_id
+  - user_text
+
+fields:
+  request_id:
+    type: string
+    description: Stable request identifier.
+  user_text:
+    type: string
+    description: Raw user request text.
+  cwd:
+    type: string
+    required: false
+    description: Optional working directory when the request targets a specific workspace.
