@@ -50,11 +50,6 @@
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/scripts/check-stop.py"
-          },
-          {
-            "type": "agent",
-            "prompt": "You are the final semantic verifier for the tripwire plugin. Evaluate the stop attempt using the hook input JSON in $ARGUMENTS together with the live workspace and transcript context you can inspect. If stop_hook_active is true, avoid repeating the same block reason unless you found new concrete evidence that the task still has a resolvable gap. Allow stopping only if the user request is materially complete, recent changes are adequately verified for their risk level, and there is no obvious unfinished follow-up caused by the work. If the work is incomplete, risky, or under-verified, respond with JSON {\"ok\": false, \"reason\": \"clear next action\"}. Otherwise respond with JSON {\"ok\": true}.",
-            "timeout": 90
           }
         ]
       }

@@ -31,14 +31,14 @@ save_state(session_id, state)
 
 if classification["mode"] == "direct_execute":
     context = (
-        "Agent harness classification: direct_execute. Treat this as a one-file, low-risk path only. "
+        "Tripwire classification: direct_execute. Treat this as a one-file, low-risk path only. "
         "Keep the diff local. If scope expands beyond one file, or you discover auth, deploy, "
         "permission, or ambiguous requirements, stop and promote the task to a brief WorkSpec before mutating further. "
         "If you change code, run targeted verification before stopping."
     )
 else:
     context = (
-        "Agent harness classification: spec_first required. Before mutating files or running high-impact shell commands, "
+        "Tripwire classification: spec_first required. Before mutating files or running high-impact shell commands, "
         "write a brief WorkSpec with Clarified Goal, Constraints, Acceptance Criteria, and Execution Path. "
         f"The explicit line {SPEC_MARKER} is accepted as a fallback marker, but the structured WorkSpec headings are preferred. "
         "Use tripwire:specifier if the scope or acceptance criteria need clarification. "
